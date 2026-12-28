@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11101a">
+  <title>AI STUDY HUB | 学生のための学習スペース</title>
+  <meta name="description" content="勉強も休憩も、自分のペースで。学生のための学習スペース。">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="AI STUDY HUB ホーム">
+        <span class="brand-mark">A</span><span>AI STUDY <b>HUB</b></span>
+      </a>
+      <div class="side-label">MENU</div>
+      <nav class="nav">
+        <button class="nav-item active" data-page="home"><span>⌂</span> ホーム</button>
+        <button class="nav-item" data-page="study"><span>▤</span> 学習アシスタント</button>
+        <button class="nav-item" data-page="talk"><span>◌</span> フリートーク</button>
+        <button class="nav-item" data-page="planner"><span>▦</span> 学習計画</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="mini-card">
+          <span class="mini-icon">✦</span>
+          <p>少しずつで大丈夫。<br><b>今日の一歩</b>を進めよう。</p>
+        </div>
+        <span class="version">FREE STUDENT EDITION · DEMO</span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark">A</span> AI STUDY HUB</div>
+        <div class="top-note">YOUR PERSONAL STUDY SPACE</div>
+        <div class="top-right"><span class="status-dot"></span> 無料デモ版</div>
+      </header>
+
+      <section class="page active" id="page-home">
+        <div class="welcome">
+          <div>
+            <p class="eyebrow">WELCOME TO YOUR SPACE</p>
+            <h1>今日も、自分のペースで。</h1>
+            <p class="subheading">学習も、休憩も、ここから始めましょう。</p>
+          </div>
+          <div class="date-chip" id="today-date"></div>
+        </div>
+
+        <div class="hero-card">
+          <div class="hero-copy">
+            <span class="pill">STUDY · THINK · GROW</span>
+            <h2>知りたい、を<br><span>学びに変える。</span></h2>
+            <p>わからないところを整理して、今日できることから始めよう。</p>
+            <button class="primary-btn" data-go="study">学習を始める <span>→</span></button>
+          </div>
+          <div class="orb-wrap" aria-hidden="true"><div class="orb"><span>✦</span></div><i class="orbit orbit-one"></i><i class="orbit orbit-two"></i></div>
+        </div>
+
+        <div class="section-heading"><div><p class="eyebrow">YOUR TOOLS</p><h2>何をしますか？</h2></div></div>
+        <div class="tool-grid">
+          <button class="tool-card" data-go="study"><span class="tool-icon purple">▤</span><span class="tool-title">学習アシスタント</span><span class="tool-desc">質問を整理して学習を進める</span><span class="card-arrow">↗</span></button>
+          <button class="tool-card" data-go="talk"><span class="tool-icon blue">◌</span><span class="tool-title">フリートーク</span><span class="tool-desc">気分転換に自由に書いてみる</span><span class="card-arrow">↗</span></button>
+          <button class="tool-card" data-go="planner"><span class="tool-icon gold">▦</span><span class="tool-title">学習計画</span><span class="tool-desc">今日やることを見える化する</span><span class="card-arrow">↗</span></button>
+        </div>
+
+        <div class="bottom-grid">
+          <div class="panel progress-panel">
+            <div class="panel-head"><div><p class="eyebrow">DAILY PROGRESS</p><h3>今日の学習目標</h3></div><span class="soft-tag">TODAY</span></div>
+            <div class="progress-number"><strong id="task-progress">0/0</strong><span>タスク完了</span></div>
+            <div class="progress-track"><div id="progress-fill"></div></div>
+            <p class="muted small" id="progress-message">学習計画にタスクを追加してみましょう。</p>
+            <button class="text-btn" data-go="planner">計画を確認する →</button>
+          </div>
+          <div class="panel quote-panel">
+            <span class="quote-mark">“</span>
+            <p>完璧な一日より、<br><b>昨日より少し進んだ一日。</b></p>
+            <span class="muted small">ONE STEP AT A TIME</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="page-study">
+        <div class="page-heading"><p class="eyebrow">LEARN WITH CLARITY</p><h1>学習アシスタント</h1><p class="subheading">質問を整理し、理解への道筋を作りましょう。</p></div>
+        <div class="notice ai-notice"><span>✦</span><div class="notice-copy"><b>ブラウザ内AI（無料モデル）</b><p>初回はAIモデルのダウンロードが必要です。対応ブラウザとGPUが必要で、回答は誤る場合があります。</p><div id="ai-status" class="ai-status">AI未起動 · AIを起動してから質問できます</div></div><button class="secondary-btn ai-load-btn" id="ai-load">AIを起動</button></div>
+        <div class="panel form-panel">
+          <label for="subject">教科</label>
+          <select id="subject"><option>数学</option><option>英語</option><option>化学</option><option>物理</option><option>国語</option><option>その他</option></select>
+          <label for="question">質問・わからないところ</label>
+          <textarea id="question" rows="5" placeholder="例：酢酸の電離度の求め方がわからない。途中式も含めて整理したい。"></textarea>
+          <div class="form-actions"><span class="muted small">個人情報や秘密情報は入力しないでください。</span><button class="primary-btn" id="make-study">AIに質問する <span>→</span></button></div>
+        </div>
+        <div class="panel output-panel" id="study-output" hidden>
+          <div class="panel-head"><h3>AIの回答</h3><button class="text-btn" id="copy-study">コピー</button></div>
+          <div id="study-result" class="result-text"></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-talk">
+        <div class="page-heading"><p class="eyebrow">TAKE A BREATH</p><h1>フリートーク</h1><p class="subheading">勉強の合間に、考えていることを書き出してみましょう。</p></div>
+        <div class="chat-panel panel">
+          <div class="chat-header"><div class="avatar">✦</div><div><b>HUB AI</b><span class="muted small" id="chat-ai-status">AI未起動 · ブラウザ内で動作</span></div><button class="secondary-btn chat-load-btn" id="ai-load-chat">AIを起動</button></div>
+          <div class="chat-messages" id="chat-messages">
+            <div class="bubble assistant">こんにちは。AIを起動すると、ここで自由に会話できます。初回はモデルのダウンロードに時間がかかります。<small>会話はこのブラウザ上で処理されます。個人情報や秘密情報は入力しないでください。</small></div>
+          </div>
+          <form class="chat-compose" id="chat-form"><input id="chat-input" maxlength="500" placeholder="メッセージを書く..." autocomplete="off"><button aria-label="送信" type="submit">↑</button></form>
+          <div class="chat-foot">AIは誤った情報を答えることがあります。学習内容は教科書・先生の説明でも確認してください。会話履歴はこのブラウザ内に保存されます。</div>
+        </div>
+      </section>
+
+      <section class="page" id="page-planner">
+        <div class="page-heading"><p class="eyebrow">MAKE IT HAPPEN</p><h1>学習計画</h1><p class="subheading">やることを小さく分けて、ひとつずつ進めましょう。</p></div>
+        <div class="planner-layout">
+          <div class="panel add-panel">
+            <p class="eyebrow">ADD A TASK</p><h3>今日のタスク</h3>
+            <form id="task-form"><label for="task-input">やること</label><input id="task-input" maxlength="80" placeholder="例：数学の問題を3問解く" required><label for="task-subject">教科・カテゴリ</label><select id="task-subject"><option>数学</option><option>英語</option><option>化学</option><option>物理</option><option>その他</option></select><button class="primary-btn full-btn" type="submit">タスクを追加 <span>＋</span></button></form>
+          </div>
+          <div class="panel tasks-panel"><div class="panel-head"><div><p class="eyebrow">YOUR CHECKLIST</p><h3>学習リスト</h3></div><span class="soft-tag" id="task-count">0 TASKS</span></div><div id="task-list" class="task-list"><div class="empty-state">まだタスクがありません。<br>左のフォームから追加できます。</div></div></div>
+        </div>
+        <div class="panel timer-panel"><div><p class="eyebrow">FOCUS TIME</p><h3>集中タイマー</h3><p class="muted small">まずは短い時間から集中してみましょう。</p></div><div class="timer" id="timer-display">25:00</div><div class="timer-actions"><button class="primary-btn" id="timer-start">スタート</button><button class="secondary-btn" id="timer-reset">リセット</button></div></div>
+      </section>
+
+      <footer>AI STUDY HUB <span>·</span> LEARN AT YOUR OWN PACE</footer>
+    </main>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
